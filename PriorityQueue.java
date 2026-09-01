@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 
 class Student {
     private String name;
@@ -39,5 +41,33 @@ class Student {
 
     public String getInfo() {
         return String.format("Name:%s, Red ID:%s, Priority:%.2f", name, redId, getPriority());
+    }
+}
+
+class PriorityQueue {
+    private List<Student> queue;
+
+    public PriorityQueue() {
+        queue = new ArrayList<>();
+    }
+
+    public int size() {
+        return queue.size();
+    }
+
+    public void add(Student student) {
+        queue.add(student);
+        shiftUP(queue.size() - 1);
+    }
+
+    private void shiftUP(int index) {
+        int parent = (index - 1) / 2;
+        while (index > 0 && queue.get(index).getPriority() > queue.get(parent).getPriority()) {
+            Student temp = queue.get(index);
+            queue.set(index, queue.get(parent));
+            queue.set(parent, temp);
+            index = parent;
+            parent = (index - 1) / 2;
+        }
     }
 }
