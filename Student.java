@@ -6,6 +6,7 @@ public class Student {
     private int units; // 0 - 150
 
     public Student(String name, String redId, String email, double gpa, int units) {
+        // Validate GPA and units boundaries
         if (gpa < 0.0 || gpa > 4.0) {
             throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
@@ -21,6 +22,7 @@ public class Student {
         this.units = units;
     }
 
+    // returrns the priority of the student
     public double getPriority() {
         double normalGPA = gpa / 4.0;
         double normalUnits = units / 150.0;
@@ -36,6 +38,7 @@ public class Student {
         return redId;
     }
 
+    // Returns the infomration of the student
     public String getInfo() {
         return String.format("Name: %s, Red ID: %s, Email: %s, Priority: %.2f", name, redId, email, getPriority());
     }
